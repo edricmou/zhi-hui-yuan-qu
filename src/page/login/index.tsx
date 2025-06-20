@@ -4,17 +4,17 @@ import Logo from '../../assets/logo.png';
 import './index.scss'
 import { Button, Form, Input } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
-import { useEffect } from 'react';
 import { login } from '../../api/users';
+import { useDispatch } from 'react-redux';
+import { setToken } from '../../store/reducer/authSlice';
+import { useState } from 'react';
 
 
 export default function Login() {
 
-    useEffect(() => {
-        const loginData = login({ username: 'zhansan', password: 's24144' })
-        console.log(loginData);
+    const dispatch = useDispatch()
+    const [loadingStatus, setLoadingStatus] = useState<boolean>(false)
 
-    }, [])
     type FieldType = {
         username?: string;
         password?: string;
@@ -25,9 +25,14 @@ export default function Login() {
     const [form] = Form.useForm()
     // 调用表单实例的校验方法进行校验
     const handleLogin = () => {
-        form.validateFields().then((values) => {
-            console.log(values);
+        form.validateFields().then(async (values) => {
+            setLoadingStatus(true)
+            // 校验成功，准备登录
+            const { data: { token } } = await login(values)
+            dispatch(setToken(token))
+            setLoadingStatus(false)
         }).catch(error => {
+            setLoadingStatus(false)
             console.log(error);
         })
 
@@ -74,7 +79,7 @@ export default function Login() {
                                 </Form.Item>
 
                                 <Form.Item wrapperCol={{ style: { textAlign: 'center' } }}>
-                                    <Button type="primary" htmlType="submit" style={{ width: '100%' }} onClick={handleLogin}>
+                                    <Button type="primary" htmlType="submit" style={{ width: '100%' }} onClick={handleLogin} loading={loadingStatus}>
                                         Submit
                                     </Button>
                                 </Form.Item>

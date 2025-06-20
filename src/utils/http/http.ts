@@ -18,7 +18,7 @@ http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 http.interceptors.response.use((response: AxiosResponse) => {
   const res = response.data;
   if (res.code != 200) {
-    message.error(res.message);
+    message.error(res.msg);
     return Promise.reject(new Error(res.message));
   }
   return response.data;
