@@ -3,18 +3,22 @@ import { createSlice } from "@reduxjs/toolkit";
 const authSlice = createSlice({
     name: 'auth',
     initialState: {
-        token: sessionStorage.getItem('token') || null
+        token: sessionStorage.getItem('token') || null,
+        menuList: []
     },
     reducers: {
         setToken: (state, action) => {
             state.token = action.payload
-            sessionStorage.setItem('token', action.payload)
+            localStorage.setItem('token', action.payload)
         },
         clearToken: (state) => {
             state.token = null
-            sessionStorage.removeItem('token')
+            localStorage.removeItem('token')
+        },
+        setRouterMenuList: (state, action) => {
+            state.menuList = action.payload
         }
     }
 })
-export const { setToken, clearToken } = authSlice.actions
+export const { setToken, clearToken, setRouterMenuList } = authSlice.actions
 export default authSlice;

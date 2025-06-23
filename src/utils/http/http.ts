@@ -12,6 +12,12 @@ const http = axios.create({
 });
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const token = localStorage.getItem('token')
+  if (token) {
+    //Authorization专门用来携带认证信息
+    //Bearer表示的是一种认证类型，表示后面携带的是一个令牌
+    config.headers['Authorization'] = `Bearer ${token}`
+  }
   return config;
 });
 

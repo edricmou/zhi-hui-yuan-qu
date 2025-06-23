@@ -8,11 +8,13 @@ import { login } from '../../api/users';
 import { useDispatch } from 'react-redux';
 import { setToken } from '../../store/reducer/authSlice';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 
 export default function Login() {
 
     const dispatch = useDispatch()
+    const navigate = useNavigate()
     const [loadingStatus, setLoadingStatus] = useState<boolean>(false)
 
     type FieldType = {
@@ -28,8 +30,12 @@ export default function Login() {
         form.validateFields().then(async (values) => {
             setLoadingStatus(true)
             // 校验成功，准备登录
-            const { data: { token } } = await login(values)
-            dispatch(setToken(token))
+            const { data: { token, username } } = await login(values)
+            if (token) {
+                dispatch(setToken(token))
+                localStorage.setItem('username', username)
+                navigate('/')
+            }
             setLoadingStatus(false)
         }).catch(error => {
             setLoadingStatus(false)
@@ -68,14 +74,14 @@ export default function Login() {
                                         { pattern: /^[a-zA-Z0-9_]+$/, message: '账号只能包含字母、数字和下划线' },
                                     ]}
                                 >
-                                    <Input prefix={<UserOutlined />} placeholder='请输入账号' />
+                                    <Input prefix={<UserOutlined />} placeholder='请输入账号' value='admin' />
                                 </Form.Item>
 
                                 <Form.Item<FieldType>
                                     name="password"
                                     rules={[{ required: true, message: '请输入密码' }]}
                                 >
-                                    <Input.Password prefix={<LockOutlined />} placeholder='请输入密码' />
+                                    <Input.Password prefix={<LockOutlined />} placeholder='请输入密码' value='abc123456' />
                                 </Form.Item>
 
                                 <Form.Item wrapperCol={{ style: { textAlign: 'center' } }}>
