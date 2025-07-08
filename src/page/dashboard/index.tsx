@@ -1,7 +1,7 @@
 export default function Dashboard() {
     return (
         <div>
-            首页
+            工作台
         </div>
     )
 }

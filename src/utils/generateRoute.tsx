@@ -1,22 +1,16 @@
-import type { RouteObject } from "react-router-dom"
-import { componentMap } from "../router/routerMap"
+import type { RouteObject } from 'react-router-dom'
+import { componentMap } from '../router/routerMap'
+import type { MenuItem } from '../type/menu.ts'
 
-interface MenuType {
-    key: string,
-    icon?: React.ReactNode,
-    label: string,
-    children?: Array<MenuType>
-}
-
-export function generateRoute(menuList: Array<MenuType>): Array<RouteObject> {
-    return menuList.map((item: MenuType) => {
-        const routeObj: RouteObject = {
-            path: item.key,
-            element: item.children ? null : componentMap[item.key],
-        }
-        if (item.children) {
-            routeObj.children = generateRoute(item.children)
-        }
-        return routeObj;
-    })
+export const generateRoute = (menuList: Array<MenuItem>): Array<RouteObject> => {
+  return menuList.map((item: MenuType) => {
+    const object: RouteObject = {
+      path: item.key,
+      element: item.children ? null : componentMap[item.key],
+    }
+    if (item.children) {
+      object.children = generateRoute(item.children)
+    }
+    return object
+  })
 }
