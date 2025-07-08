@@ -15,7 +15,6 @@ export interface MenuItem {
   children?: Array<MenuItem>
 }
 
-
 const convertToMenuItem = (data: Array<MenuItemFromData>): Array<MenuItem> => {
   return data.map((item: MenuItemFromData): MenuItem => {
     return {

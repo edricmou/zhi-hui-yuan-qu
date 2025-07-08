@@ -19,7 +19,6 @@ const Enengy = lazy(() => import('../page/energy'))
 const Settings = lazy(() => import('../page/settings'))
 const Personal = lazy(() => import('../page/personal'))
 
-
 export const componentMap: any = {
   '/dashboard': <Dashboard />,
   '/users/list': <UserList />,

@@ -1,5 +1,5 @@
-import { configureStore } from "@reduxjs/toolkit";
-import authSlice from "./reducer/authSlice";
+import { configureStore } from '@reduxjs/toolkit'
+import authSlice from './reducer/authSlice'
 
 const store = configureStore({
   reducer: {
@@ -10,6 +10,6 @@ const store = configureStore({
       // 关闭redux序列化检测
       serializableCheck: false,
     }),
-});
+})
 
-export default store;
+export default store
