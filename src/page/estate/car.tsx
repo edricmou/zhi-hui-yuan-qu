@@ -1,6 +1,7 @@
 import { Card, Row, Col, Table, Input, Button, Tabs, Image } from 'antd'
 import type { TabsProps, TableProps } from 'antd'
 import come from '../../assets/come.jpg'
+
 interface DataType {
   key: string
   orderNo: string
@@ -12,6 +13,7 @@ interface DataType {
   count: string
   cost: string
 }
+
 interface DataType2 {
   key: string
   carNo: string
@@ -22,6 +24,7 @@ interface DataType2 {
   time: string
   pic: string
 }
+
 const columns: TableProps<DataType>['columns'] = [
   {
     title: 'No.',
