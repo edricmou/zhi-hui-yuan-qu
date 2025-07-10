@@ -3,7 +3,7 @@ import { componentMap } from '../router/routerMap'
 import type { MenuItem } from '../type/menu.ts'
 
 export const generateRoute = (menuList: Array<MenuItem>): Array<RouteObject> => {
-  return menuList.map((item: MenuType) => {
+  return menuList.map((item: MenuItem) => {
     const object: RouteObject = {
       path: item.key,
       element: item.children ? null : componentMap[item.key],

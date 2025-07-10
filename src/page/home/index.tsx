@@ -2,10 +2,10 @@ import './index.scss'
 import { Layout, theme } from 'antd'
 import MyMenu from '../../component/navLeft'
 import MyBreadcrumb from '../../component/breadCrumb'
-
-const { Header, Content, Sider } = Layout
 import MyHeader from '../../component/header'
 import { Outlet } from 'react-router-dom'
+
+const { Header, Sider } = Layout
 
 export default function Home() {
   const {
