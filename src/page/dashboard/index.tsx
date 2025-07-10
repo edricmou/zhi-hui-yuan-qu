@@ -219,25 +219,48 @@ export default function Dashboard() {
             <Timeline
               items={[
                 {
-                  children: <><Tag color="green">进场</Tag>08:24车辆 京A66666</>
+                  children: (
+                    <>
+                      <Tag color="green">进场</Tag>08:24车辆 京A66666
+                    </>
+                  ),
                 },
                 {
-                  children: <><Tag color="red">出场</Tag>09:15 车辆 京A66666  </>,
+                  children: (
+                    <>
+                      <Tag color="red">出场</Tag>09:15 车辆 京A66666{' '}
+                    </>
+                  ),
                   color: 'red',
                 },
                 {
-                  children: <><Tag color="green">进场</Tag>09:22 车辆 京A23456  </>,
+                  children: (
+                    <>
+                      <Tag color="green">进场</Tag>09:22 车辆 京A23456{' '}
+                    </>
+                  ),
                 },
                 {
-                  children: <><Tag color="red">出场</Tag>10:43 车辆 京A18763  </>,
+                  children: (
+                    <>
+                      <Tag color="red">出场</Tag>10:43 车辆 京A18763{' '}
+                    </>
+                  ),
                   color: 'red',
                 },
                 {
-                  children: <><Tag color="green">进场</Tag>13:38 车辆 京A88888  </>,
+                  children: (
+                    <>
+                      <Tag color="green">进场</Tag>13:38 车辆 京A88888{' '}
+                    </>
+                  ),
                 },
                 {
-                  children: <><Tag color="green">进场</Tag>14:46 车辆 京A23456  </>,
-
+                  children: (
+                    <>
+                      <Tag color="green">进场</Tag>14:46 车辆 京A23456{' '}
+                    </>
+                  ),
                 },
               ]}
             />
