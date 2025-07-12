@@ -201,7 +201,7 @@ Mock.mock('https://www.demo.com/userList', 'post', (options: any) => {
   }
 })
 
-Mock.mock(RegExp('https://www\.demo\.com/deleteById/.*'), 'delete', (options:any) => {
+Mock.mock(RegExp('https://www\.demo\.com/deleteById/.*'), 'delete', (options: any) => {
   const match = options.url.match(/\/deleteById\/([^/?]+)/)
   console.log(match?.[1])
   return {
