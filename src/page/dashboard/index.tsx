@@ -42,7 +42,6 @@ export default function Dashboard() {
   useEffect(() => {
     const loadData = async () => {
       const { data } = await getEnergyData()
-      console.log(data)
       if (data) {
         const newOptions = {
           ...options,

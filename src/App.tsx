@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { generateRoute } from './utils/generateRoute.tsx'
 import { getMenu } from './api/users.ts'
 import { convertToMenuItem } from './type/menu.ts'
-import { setRouterMenuList } from './store/reducer/authSlice.ts'
+import { setRouterMenuList } from './store/login/authSlice.ts'
 
 function App() {
   const dispatch = useDispatch()

@@ -3,7 +3,7 @@ import type { MenuProps } from 'antd'
 import { Dropdown, Space } from 'antd'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { clearToken } from '../../store/reducer/authSlice'
+import { clearToken } from '../../store/login/authSlice.ts'
 
 const items: MenuProps['items'] = [
   {

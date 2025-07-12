@@ -6,7 +6,7 @@ import { Button, Form, Input } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { login } from '../../api/users'
 import { useDispatch } from 'react-redux'
-import { setToken } from '../../store/reducer/authSlice'
+import { setToken } from '../../store/login/authSlice.ts'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 

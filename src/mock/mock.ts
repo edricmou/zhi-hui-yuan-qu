@@ -168,3 +168,44 @@ Mock.mock('https://www.demo.com/energyData', 'get', () => {
     ],
   }
 })
+
+Mock.Random.extend({
+  phone: function () {
+    var phonePrefixs = ['13', '14', '15', '16', '17', '18', '19'] // 自己写前缀哈
+    return this.pick(phonePrefixs) + Mock.mock(/\d{9}/) //Number()
+  },
+})
+
+Mock.mock('https://www.demo.com/userList', 'post', (options: any) => {
+  const { pageSize } = JSON.parse(options.body)
+  return {
+    code: 200,
+    message: '请求成功',
+    data: Mock.mock({
+      [`list|${pageSize}`]: [
+        {
+          id: "@string('number',6)", //随机生成一个六位数字id
+          name: '@cname', //随机生成一个人名
+          'status|1': ['1', '2', '3'],
+          tel: '@phone',
+          'business|1': ['制造业', '互联网', '新媒体', '美业', '新能源', '物流', '电商'],
+          email: '@email',
+          creditCode: "@string('number',18)",
+          industryNum: "@string('number',15)",
+          organizationCode: "@string('upper',9)",
+          legalPerson: '@cname',
+        },
+      ],
+      total: 78,
+    }),
+  }
+})
+
+Mock.mock(RegExp('https://www\.demo\.com/deleteById/.*'), 'delete', (options:any) => {
+  const match = options.url.match(/\/deleteById\/([^/?]+)/)
+  console.log(match?.[1])
+  return {
+    code: 200,
+    message: '删除成功',
+  }
+})

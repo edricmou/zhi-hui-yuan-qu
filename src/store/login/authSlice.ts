@@ -21,4 +21,4 @@ const authSlice = createSlice({
   },
 })
 export const { setToken, clearToken, setRouterMenuList } = authSlice.actions
-export default authSlice
+export default authSlice.reducer
