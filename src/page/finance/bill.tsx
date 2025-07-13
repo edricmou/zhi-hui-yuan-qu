@@ -1,9 +1,9 @@
-import { Card, Row, Col, Input, Table, Pagination, Statistic, DatePicker, Select, Button, Tag } from 'antd'
-import { DownloadOutlined, DeleteOutlined } from '@ant-design/icons'
-import { TableProps } from 'antd'
+import { Button, Card, Col, DatePicker, Input, Pagination, Row, Select, Statistic, Table, TableProps, Tag } from 'antd'
+import { DeleteOutlined, DownloadOutlined } from '@ant-design/icons'
 import { getBillList } from '../../api/contract'
 import { useEffect, useMemo, useState } from 'react'
 import { exportToExcel } from '../../utils/exportToExcel'
+
 const { RangePicker } = DatePicker
 
 interface DataType {
@@ -22,6 +22,7 @@ interface DataType {
   money?: number
   pay?: string
 }
+
 interface SearchType {
   date: string[]
   no: string

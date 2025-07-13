@@ -1,5 +1,5 @@
-import { Card, Row, Col, Table, Input, Button, Tabs, Image } from 'antd'
-import type { TabsProps, TableProps } from 'antd'
+import { Button, Card, Col, Image, Input, Row, Table, type TableProps, Tabs, type TabsProps } from 'antd'
+
 import come from '../../assets/come.jpg'
 
 interface DataType {
@@ -182,7 +182,7 @@ const columns2: TableProps<DataType2>['columns'] = [
   {
     title: 'No.',
     key: 'index',
-    render: (text, record, index) => index + 1,
+    render: (text: any, record: DataType2, index: number) => index + 1,
   },
   {
     title: '车牌号',
@@ -218,14 +218,18 @@ const columns2: TableProps<DataType2>['columns'] = [
     title: '入场照片',
     dataIndex: 'pic',
     key: 'pic',
-    render: (text) => <Image src={come} width={50} placeholder={<Image preview={false} src={come} width={150} />} />,
+    render: () => (
+      <>
+        <Image src={come} width={50} placeholder={<Image preview={false} src={come} width={150} />} />
+      </>
+    ),
   },
 
   {
     title: '操作',
     dataIndex: 'operate',
     key: 'operate',
-    render: (text, record) => {
+    render: () => {
       return (
         <>
           <Button type="primary" size="small" className="mr">
@@ -239,6 +243,7 @@ const columns2: TableProps<DataType2>['columns'] = [
     },
   },
 ]
+
 const data2: DataType2[] = [
   {
     key: '1',
@@ -248,7 +253,7 @@ const data2: DataType2[] = [
     type: '长租车',
     rest: '135天',
     time: '0天',
-    pic: '',
+    pic: '../../assets/come.png',
   },
   {
     key: '2',
@@ -321,39 +326,36 @@ const data2: DataType2[] = [
     pic: '',
   },
 ]
+
 const items: TabsProps['items'] = [
   {
     key: '1',
     label: '充电记录',
-    children: <Table columns={columns} dataSource={data} />,
+    children: <Table columns={columns} dataSource={data}></Table>,
   },
   {
     key: '2',
     label: '园内车辆列表',
-    children: <Table columns={columns2} dataSource={data2} />,
+    children: <Table columns={columns2} dataSource={data2}></Table>,
   },
 ]
 
-function Car() {
+export default function Car() {
   return (
     <div>
       <Card>
         <Row gutter={16}>
-          <Col span={8}>
+          <Col span={6}>
             <Input placeholder="请输入车牌号、手机号或者联系人" />
           </Col>
-          <Col span={8}>
-            <Button type="primary" className="ml">
-              查询
-            </Button>
+          <Col>
+            <Button type="primary">查询</Button>
           </Col>
         </Row>
       </Card>
-      <Card className="mt">
-        <Tabs items={items}></Tabs>
+      <Card>
+        <Tabs defaultActiveKey="1" items={items} />
       </Card>
     </div>
   )
 }
-
-export default Car

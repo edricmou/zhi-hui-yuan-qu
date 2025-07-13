@@ -1,4 +1,5 @@
 import { deleted, get, post } from '../utils/http/request'
+import type { DataType } from '../page/users/interface'
 
 interface LoginUser {
   username: string
@@ -29,4 +30,8 @@ export const deleteById = (id: number) => {
 
 export const deleteBatchById = (ids: React.Key[]) => {
   return deleted(`/deleteById/${ids}`)
+}
+
+export const editUserData = (userData: DataType) => {
+  return post(`/editUserData/`, userData)
 }

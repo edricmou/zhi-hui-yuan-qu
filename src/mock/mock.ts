@@ -50,11 +50,6 @@ const menuList = [
         label: '租户列表',
         key: '/users/list',
       },
-      {
-        icon: 'UserAddOutlined',
-        label: '新增租户',
-        key: '/users/add',
-      },
     ],
   },
   {
@@ -186,7 +181,7 @@ Mock.mock('https://www.demo.com/userList', 'post', (options: any) => {
         {
           id: "@string('number',6)", //随机生成一个六位数字id
           name: '@cname', //随机生成一个人名
-          'status|1': ['1', '2', '3'],
+          'status|1': [1, 2, 3],
           tel: '@phone',
           'business|1': ['制造业', '互联网', '新媒体', '美业', '新能源', '物流', '电商'],
           email: '@email',
@@ -207,5 +202,144 @@ Mock.mock(RegExp('https://www\.demo\.com/deleteById/.*'), 'delete', (options: an
   return {
     code: 200,
     message: '删除成功',
+  }
+})
+
+Mock.mock(RegExp('https://www.demo.com/editUserData'), 'post', (options: any) => {
+  console.log(options.body)
+  return {
+    code: 200,
+    message: '删除成功',
+  }
+})
+
+Mock.mock(RegExp('https://www.demo.com/tenement/list'), 'get', (options: any) => {
+  return {
+    code: 200,
+    message: '删除成功',
+    data: {
+      list: [
+        {
+          key: '1',
+          name: 'A1幢写字楼',
+          person: '王达',
+          tel: '16654789654',
+          status: '建设中',
+          vacancyRate: 60,
+          propertyFee: '3.5%',
+        },
+        {
+          key: '2',
+          name: 'A2幢写字楼',
+          person: '苏乐凯',
+          tel: '13698756669',
+          status: '已竣工',
+          vacancyRate: 40,
+          propertyFee: '3.8%',
+        },
+        {
+          key: '3',
+          name: 'B1幢写字楼',
+          person: '莉亚',
+          tel: '15587966698',
+          status: '使用中',
+          vacancyRate: 20,
+          propertyFee: '3.1%',
+        },
+        {
+          key: '4',
+          name: 'B2幢写字楼',
+          person: '常可',
+          tel: '13698756324',
+          status: '使用中',
+          vacancyRate: 30,
+          propertyFee: '4.0%',
+        },
+        {
+          key: '5',
+          name: 'C1幢写字楼',
+          person: '刘伟',
+          tel: '19878965444',
+          status: '使用中',
+          vacancyRate: 50,
+          propertyFee: '3.5%',
+        },
+        {
+          key: '6',
+          name: 'C2幢写字楼',
+          person: '孙强浩',
+          tel: '13369888562',
+          status: '使用中',
+          vacancyRate: 10,
+          propertyFee: '2.9%',
+        },
+        {
+          key: '7',
+          name: '天汇国际大厦A座',
+          person: '马浩瀚',
+          tel: '13578549687',
+          status: '使用中',
+          vacancyRate: 25,
+          propertyFee: '3.7%',
+        },
+        {
+          key: '8',
+          name: '时代金融广场',
+          person: '杨柳',
+          tel: '18745889874',
+          status: '使用中',
+          vacancyRate: 15,
+          propertyFee: '3.3%',
+        },
+        {
+          key: '9',
+          name: '时代金融广场',
+          person: '杨柳',
+          tel: '18745889874',
+          status: '使用中',
+          vacancyRate: 15,
+          propertyFee: '3.3%',
+        },
+        {
+          key: '10',
+          name: '时代金融广场',
+          person: '杨柳',
+          tel: '18745889874',
+          status: '使用中',
+          vacancyRate: 15,
+          propertyFee: '3.3%',
+        },
+      ],
+      total: 19,
+    },
+  }
+})
+
+//获取房间列表的接口
+function generateRooms() {
+  const rooms = []
+  for (let i = 0; i < 50; i++) {
+    const floor = 1 + Math.floor(i / 6)
+    const roomNumber = floor * 100 + (101 + (i % 6))
+    rooms.push({
+      id: i + 1, // 新增递增ID（从1开始）
+      roomNumber,
+      decorationType: Mock.Random.pick(['毛坯', '精装']),
+      area: Mock.Random.integer(70, 300),
+      unitPrice: Mock.Random.integer(1, 3),
+      src: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+    })
+  }
+  return rooms
+}
+
+Mock.mock('https://www.demo.com/roomList', 'post', (options: any) => {
+  // console.log('收到房间id', JSON.parse(options.body).roomid)
+  return {
+    code: 200,
+    message: '成功',
+    data: {
+      rooms: generateRooms(),
+    },
   }
 })
