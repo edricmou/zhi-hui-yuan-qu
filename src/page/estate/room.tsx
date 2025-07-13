@@ -1,4 +1,4 @@
-import { Card, Col, Image, Radio, Row, Spin } from 'antd'
+import { Card, Col, Image, Radio, type RadioChangeEvent, Row, Spin } from 'antd'
 import type { CheckboxGroupProps } from 'antd/es/checkbox'
 import { getRoomList } from '../../api/room.ts'
 import { useEffect, useState } from 'react'
@@ -51,7 +51,7 @@ export default function Room() {
     setVisible(true)
   }
 
-  const search = (e: Radio.ChangeEvent) => {
+  const search = (e: RadioChangeEvent) => {
     setType(e.target.value)
     loadData()
   }

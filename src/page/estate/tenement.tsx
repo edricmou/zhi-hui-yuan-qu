@@ -63,34 +63,28 @@ export default function Temement() {
       title: '空置率',
       key: 'vacancyRate',
       dataIndex: 'vacancyRate',
-      render: (value: number) => {
-        return <Progress percent={value} />
-      },
+      render: (value: number) => <Progress percent={value} />,
     },
     {
       title: '物业费率',
       key: 'propertyFee',
       dataIndex: 'propertyFee',
-      render(value) {
-        return <Badge color="green" text={value}></Badge>
-      },
+      render: (value) => <Badge color="green" text={value} />,
     },
     {
       title: '操作',
-      render: (value: any, record: DataType, index: number) => {
-        return (
-          <>
-            <Button type="primary" size="small">
-              编辑
+      render: () => (
+        <>
+          <Button type="primary" size="small">
+            编辑
+          </Button>
+          <Popconfirm description="是否确认删除" title="确认删除" cancelText="取消" okText="确认">
+            <Button type="primary" danger size="small" className="ml">
+              删除
             </Button>
-            <Popconfirm description="是否确认删除" title="确认删除" cancelText="取消" okText="确认">
-              <Button type="primary" danger size="small" className="ml">
-                删除
-              </Button>
-            </Popconfirm>
-          </>
-        )
-      },
+          </Popconfirm>
+        </>
+      ),
     },
   ]
 

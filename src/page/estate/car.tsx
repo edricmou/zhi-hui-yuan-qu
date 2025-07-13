@@ -29,7 +29,7 @@ const columns: TableProps<DataType>['columns'] = [
   {
     title: 'No.',
     key: 'index',
-    render: (text, record, index) => index + 1,
+    render: (_text, _record, index) => index + 1,
   },
   {
     title: '订单编号',
@@ -75,15 +75,13 @@ const columns: TableProps<DataType>['columns'] = [
     title: '操作',
     dataIndex: 'operate',
     key: 'operate',
-    render: (text, record) => {
-      return (
-        <>
-          <Button type="primary" size="small">
-            查看
-          </Button>
-        </>
-      )
-    },
+    render: (_text, _record) => (
+      <>
+        <Button type="primary" size="small">
+          查看
+        </Button>
+      </>
+    ),
   },
 ]
 
@@ -182,7 +180,7 @@ const columns2: TableProps<DataType2>['columns'] = [
   {
     title: 'No.',
     key: 'index',
-    render: (text: any, record: DataType2, index: number) => index + 1,
+    render: (_text: any, _record: DataType2, index: number) => index + 1,
   },
   {
     title: '车牌号',
@@ -229,18 +227,16 @@ const columns2: TableProps<DataType2>['columns'] = [
     title: '操作',
     dataIndex: 'operate',
     key: 'operate',
-    render: () => {
-      return (
-        <>
-          <Button type="primary" size="small" className="mr">
-            编辑
-          </Button>
-          <Button type="primary" size="small" danger>
-            删除
-          </Button>
-        </>
-      )
-    },
+    render: () => (
+      <>
+        <Button type="primary" size="small" className="mr">
+          编辑
+        </Button>
+        <Button type="primary" size="small" danger>
+          删除
+        </Button>
+      </>
+    ),
   },
 ]
 

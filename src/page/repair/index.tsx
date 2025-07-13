@@ -15,7 +15,7 @@ const columns: TableProps<DataType>['columns'] = [
   {
     title: 'No.',
     key: 'index',
-    render: (text, record, index) => index + 1,
+    render: (_text, _record, index) => index + 1,
   },
   {
     title: '维修单号',
@@ -47,9 +47,9 @@ const columns: TableProps<DataType>['columns'] = [
     dataIndex: 'status',
     key: 'status',
     render: (text: number) => {
-      if (text == 1) {
+      if (text === 1) {
         return <Tag color="#f50">待维修</Tag>
-      } else if (text == 2) {
+      } else if (text === 2) {
         return <Tag color="#2db7f5">维修中</Tag>
       } else {
         return <Tag color="green">已完成</Tag>
@@ -65,8 +65,8 @@ const columns: TableProps<DataType>['columns'] = [
     title: '操作',
     dataIndex: 'operate',
     key: 'operate',
-    render: (text: string, record: DataType) => {
-      if (record.status == 1) {
+    render: (_text: string, record: DataType) => {
+      if (record.status === '1') {
         return (
           <>
             <Button type="primary" size="small">
@@ -74,7 +74,7 @@ const columns: TableProps<DataType>['columns'] = [
             </Button>
           </>
         )
-      } else if (record.status == 2) {
+      } else if (record.status === '2') {
         return (
           <>
             <a>维修中...</a>

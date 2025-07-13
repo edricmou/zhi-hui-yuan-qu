@@ -54,9 +54,7 @@ export default function Users() {
     {
       title: 'No',
       key: 'index',
-      render: (value: any, record: any, index: number) => {
-        return index + 1
-      },
+      render: (_value: any, _record: any, index: number) => index + 1,
     },
     {
       title: '客户名称',
@@ -115,26 +113,24 @@ export default function Users() {
     {
       title: '操作',
       key: 'legalPerson',
-      render: (value: any, record: DataType, index: number) => {
-        return (
-          <div>
-            <Button type="primary" size="small" onClick={() => handleEdit(record)}>
-              编辑
+      render: (_value: any, record: DataType, _index: number) => (
+        <div>
+          <Button type="primary" size="small" onClick={() => handleEdit(record)}>
+            编辑
+          </Button>
+          <Popconfirm
+            title="删除确认"
+            description="确定要删除吗？"
+            okText="确认"
+            cancelText="取消"
+            onConfirm={() => handleDeleteSingle(record.id)}
+          >
+            <Button type="primary" danger size="small" className="ml">
+              删除
             </Button>
-            <Popconfirm
-              title="删除确认"
-              description="确定要删除吗？"
-              okText="确认"
-              cancelText="取消"
-              onConfirm={() => handleDeleteSingle(record.id)}
-            >
-              <Button type="primary" danger size="small" className="ml">
-                删除
-              </Button>
-            </Popconfirm>
-          </div>
-        )
-      },
+          </Popconfirm>
+        </div>
+      ),
     },
   ]
 
