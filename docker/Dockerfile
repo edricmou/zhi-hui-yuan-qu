@@ -1,5 +1,6 @@
 # 多阶段构建优化
-FROM node:22.17.0-alpine AS build  # 使用 alpine 版本减小镜像大小
+# 使用 alpine 版本减小镜像大小
+FROM node:22.17.0-alpine AS build
 WORKDIR /app
 
 # 优化依赖安装
