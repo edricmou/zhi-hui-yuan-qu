@@ -12,7 +12,6 @@ import {
   type TableProps,
   Tag,
 } from 'antd'
-import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
 import React, { type Key, useEffect, useMemo, useState } from 'react'
 import { getBillList } from '../../api/contract'
@@ -200,7 +199,7 @@ export default function Bill() {
     setTotal(total)
   }
 
-  const handleDateChange = (_date: Dayjs[] | null, dateString: [string, string]) => {
+  const handleDateChange = (_date: any, dateString: [string, string]) => {
     setQueryParam({
       ...queryParam,
       date: dateString,
