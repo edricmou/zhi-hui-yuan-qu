@@ -1,70 +1,68 @@
 pipeline {
-    agent any
-    stages {
-        stage('拉取代码') {
-            steps {
-                git url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git', branch: 'master'
-            }
-        }
-        stage('构建项目') {
-            steps {
-                // Install Node.js dependencies
-                sh 'npm install'
-                // Build the React project
-                sh 'npm run build'
-            }
-        }
-        stage('构建 Docker 镜像') {
-            steps {
-                script {
-                    // Copy build output to Docker directory
-                    sh 'cp -r build docker/'
-                    // Build Docker image
-                    def imageTag = "zhi-hui-yuan-qu:master"
-                    sh "docker build -f docker/Dockerfile -t ${imageTag} . --no-cache"
-                }
-            }
-        }
-        stage('部署应用') {
-            steps {
-                script {
-                    def containerName = "zhi-hui-yuan-qu-master"
-                    def hostPort = sh(script: """
-                        for port in \$(seq 8000 9000); do
-                            if ! (netstat -tuln | grep -q ":\${port} ") && ! (docker ps -q --filter "publish=\${port}" | grep -q .); then
-                                echo \${port}
-                                break
-                            fi
-                        done
-                    """, returnStdout: true).trim()
+  agent any
 
-                    if (hostPort.isEmpty()) {
-                        error('未找到可用的宿主机端口，部署失败。')
-                    }
+  // 动态生成 IMAGE_NAME 和 TAG，使用 Gitee 仓库和当前构建号
+  environment {
+    REPO_NAME = 'zhi-hui-yuan-qu'
+    IMAGE_NAME = "${REPO_NAME}"
+    BRANCH_NAME = "${env.GIT_BRANCH.replaceAll('/', '-')}"  // 将分支名中的“/”替换成“_”，确保镜像标签合法
+    IMAGE_TAG = "${BRANCH_NAME}-${env.BUILD_NUMBER}"
+  }
 
-                    // Stop and remove existing container
-                    sh "docker stop ${containerName} 2>/dev/null || true"
-                    sh "docker rm ${containerName} 2>/dev/null || true"
-
-                    // Run new container
-                    sh "docker run -d -p ${hostPort}:80 --name ${containerName} zhi-hui-yuan-qu:master"
-                }
-            }
-        }
+  stages {
+    stage('Checkout') {
+      steps {
+        // 从 Gitee 拉代码（记得在 Jenkins Credential 里配置好 gitee-ssh-id 或 https 用户名/密码）
+        git url: "https://gitee.com/${REPO_NAME}.git", branch: "${BRANCH_NAME}"
+      }
     }
-    post {
-        success {
-            echo "部署成功！"
+
+    stage('Build & Publish Docker Image') {
+      steps {
+        script {
+          // 构建镜像，tag 为 ${IMAGE_TAG}
+          docker.build("${IMAGE_NAME}:${IMAGE_TAG}")
         }
-        failure {
-            script {
-                def containerName = "zhi-hui-yuan-qu-master"
-                def imageTag = "zhi-hui-yuan-qu:master"
-                sh "docker stop ${containerName} 2>/dev/null || true"
-                sh "docker rm ${containerName} 2>/dev/null || true"
-                sh "docker rmi ${imageTag} 2>/dev/null || true"
-                echo "部署失败，已删除相关容器和镜像。"
-            }
-        }
+      }
     }
+
+    stage('Push to Registry') {
+      steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'docker-registry-cred',
+            usernameVariable: 'REG_USER',
+            passwordVariable: 'REG_PSW'
+        )]) {
+          sh """
+            echo "$REG_PSW" | docker login your-registry.com -u "$REG_USER" --password-stdin
+            docker push ${IMAGE_NAME}:${IMAGE_TAG}
+          """
+        }
+      }
+    }
+
+    stage('Deploy to Server') {
+      steps {
+        // 这里假定 Jenkins 能通过 SSH 或 Docker Host API 控制部署环境
+        // 也可以用 Ansible、Docker Swarm、Kubernetes 等方式
+        sh """
+          ssh deploy@your-server '
+            docker pull ${IMAGE_NAME}:${IMAGE_TAG} &&
+            docker stop ${REPO_NAME} || true &&
+            docker rm ${REPO_NAME} || true &&
+            docker run -d --name ${REPO_NAME} -p 80:80 ${IMAGE_NAME}:${IMAGE_TAG}
+          '
+        """
+      }
+    }
+  }
+
+  post {
+    success {
+      echo "部署成功：${IMAGE_NAME}:${IMAGE_TAG}"
+    }
+    failure {
+      echo "部署失败，请检查日志"
+    }
+  }
 }
