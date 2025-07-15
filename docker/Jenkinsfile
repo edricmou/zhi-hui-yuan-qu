@@ -1,68 +1,62 @@
 pipeline {
-  agent any
-
-  // 动态生成 IMAGE_NAME 和 TAG，使用 Gitee 仓库和当前构建号
-  environment {
-    REPO_NAME = 'zhi-hui-yuan-qu'
-    IMAGE_NAME = "${REPO_NAME}"
-    BRANCH_NAME = "${env.GIT_BRANCH.replaceAll('/', '-')}"  // 将分支名中的“/”替换成“_”，确保镜像标签合法
-    IMAGE_TAG = "${BRANCH_NAME}-${env.BUILD_NUMBER}"
-  }
-
-  stages {
-    stage('Checkout') {
-      steps {
-        // 从 Gitee 拉代码（记得在 Jenkins Credential 里配置好 gitee-ssh-id 或 https 用户名/密码）
-        git url: "https://gitee.com/edricmou/zhi-hui-yuan-qu.git", branch: "${BRANCH_NAME}"
-      }
-    }
-
-    stage('Build & Publish Docker Image') {
-      steps {
-        script {
-          // 构建镜像，tag 为 ${IMAGE_TAG}
-          docker.build("${IMAGE_NAME}:${IMAGE_TAG}", "-f ./docker/Dockerfile .")
+    agent any
+    stages {
+        stage('拉取代码') {
+            steps {
+                git branch: "${env.BRANCH_NAME}", url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
+            }
         }
-      }
-    }
-
-    stage('Push to Registry') {
-      steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'docker-registry-cred',
-            usernameVariable: 'REG_USER',
-            passwordVariable: 'REG_PSW'
-        )]) {
-          sh """
-            echo "$REG_PSW" | docker login your-registry.com -u "$REG_USER" --password-stdin
-            docker push ${IMAGE_NAME}:${IMAGE_TAG}
-          """
+        stage('安装依赖并构建项目') {
+            steps {
+                script {
+                    echo "开始构建 React 项目"
+                    // 安装依赖并构建项目
+                    sh 'npm install'
+                    sh 'npm run build'
+                }
+            }
         }
-      }
-    }
+        stage('构建 Docker 镜像') {
+            steps {
+                script {
+                    echo "开始构建 Docker 镜像"
+                    def imageName = "zhi-hui-yuan-qu:${env.BRANCH_NAME}"
+                    sh "docker build -t ${imageName} ."
+                }
+            }
+        }
+        stage('部署应用到 Docker') {
+            steps {
+                script {
+                    // 停止并删除旧容器
+                    def containerName = "react-container-${env.BRANCH_NAME}"
+                    sh "docker stop ${containerName} 2>/dev/null || true"
+                    sh "docker rm ${containerName} 2>/dev/null || true"
 
-    stage('Deploy to Server') {
-      steps {
-        // 这里假定 Jenkins 能通过 SSH 或 Docker Host API 控制部署环境
-        // 也可以用 Ansible、Docker Swarm、Kubernetes 等方式
-        sh """
-          ssh deploy@your-server '
-            docker pull ${IMAGE_NAME}:${IMAGE_TAG} &&
-            docker stop ${REPO_NAME} || true &&
-            docker rm ${REPO_NAME} || true &&
-            docker run -d --name ${REPO_NAME} -p 80:80 ${IMAGE_NAME}:${IMAGE_TAG}
-          '
-        """
-      }
+                    // 启动新的容器
+                    sh "docker run -d -p 80:80 --name ${containerName} zhi-hui-yuan-qu:${env.BRANCH_NAME}"
+                }
+            }
+        }
     }
-  }
-
-  post {
-    success {
-      echo "部署成功：${IMAGE_NAME}:${IMAGE_TAG}"
+    post {
+        success {
+            echo "部署成功！"
+        }
+        failure {
+            script {
+                def containerName = "react-container-${env.BRANCH_NAME}"
+                // 停止并删除容器
+                sh "docker stop ${containerName} 2>/dev/null || true"
+                sh "docker rm ${containerName} 2>/dev/null || true"
+                echo "部署失败，已删除相关容器。"
+            }
+        }
+        always {
+            script {
+                def currentPath = sh(script: 'pwd', returnStdout: true).trim()
+                echo "当前路径位置: ${currentPath}"
+            }
+        }
     }
-    failure {
-      echo "部署失败，请检查日志"
-    }
-  }
 }
