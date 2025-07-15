@@ -1,0 +1,25 @@
+pipeline {
+  agent any
+  stages {
+    stage('Clone') {
+      steps {
+        git url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
+      }·
+    }
+    stage('Build Docker Image') {
+      steps {
+        script {
+          docker.build('zhi-hui-yuan-qu:latest', '-f ./docker/Dockerfile .')
+        }
+      }
+    }
+    stage('Run Container') {
+      steps {
+        script {
+          sh 'docker rm -f zhi-hui-yuan-qu || true'
+          sh 'docker run -d --name zhi-hui-yuan-qu -p 80:80 zhi-hui-yuan-qu:latest'
+        }
+      }
+    }
+  }
+}
