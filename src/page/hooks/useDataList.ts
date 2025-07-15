@@ -18,7 +18,7 @@ const useDataList = <U, T extends FormData>(initialFormData: T, fetData: DataFet
   const [total, setTotal] = useState<number>(0)
   const [queryParam, setQueryParam] = useState<T>(initialFormData)
 
-  const loadData = async (pageNumber: number, pageSize: number) => {
+  const loadData = async (pageNumber:  number, pageSize: number) => {
     setLoading(true)
     await fetData({ pageNumber, pageSize, ...queryParam })
       .then(({ data: { list, total } }) => {
