@@ -4,7 +4,7 @@ pipeline {
     stage('Clone') {
       steps {
         git url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
-      }·
+      }
     }
     stage('Build Docker Image') {
       steps {
