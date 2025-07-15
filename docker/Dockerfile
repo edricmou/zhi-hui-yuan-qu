@@ -1,29 +1,17 @@
-# 使用 Node.js 官方镜像作为基础镜像
-FROM node:22.17.0 AS build
-
-# 设置工作目录
+# 多阶段构建优化
+FROM node:22.17.0-alpine AS build  # 使用 alpine 版本减小镜像大小
 WORKDIR /app
 
-# 将 package.json 和 package-lock.json 复制到容器中
+# 优化依赖安装
 COPY package*.json ./
+RUN npm ci --only=production  # 使用 ci 命令提高安装速度
 
-# 安装项目依赖
-RUN npm install
-
-# 将项目源代码复制到容器中
 COPY . .
-
-# 构建 React 应用
 RUN npm run build
 
-# 使用 nginx 来托管生产环境的静态文件
+# 生产环境
 FROM nginx:alpine
-
-# 复制构建好的 React 应用到 nginx 的默认目录
 COPY --from=build /app/build /usr/share/nginx/html
-
-# 暴露 80 端口
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
-
-# 启动 nginx 服务
 CMD ["nginx", "-g", "daemon off;"]
