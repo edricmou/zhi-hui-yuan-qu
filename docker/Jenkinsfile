@@ -21,7 +21,7 @@ pipeline {
       steps {
         script {
           // 构建镜像，tag 为 ${IMAGE_TAG}
-          docker.build("${IMAGE_NAME}:${IMAGE_TAG}")
+          docker.build("${IMAGE_NAME}:${IMAGE_TAG}"，"-f ./docker/Dockerfile .")
         }
       }
     }
