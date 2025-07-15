@@ -1,10 +1,22 @@
-import { Button, Card, Col, DatePicker, Input, Pagination, Row, Select, Statistic, Table, TableProps, Tag } from 'antd'
-import { DeleteOutlined, DownloadOutlined } from '@ant-design/icons'
+import {
+  Button,
+  Card,
+  Col,
+  DatePicker,
+  Input,
+  Pagination,
+  Row,
+  Select,
+  Statistic,
+  Table,
+  type TableProps,
+  Tag,
+} from 'antd'
+import type { Dayjs } from 'dayjs'
+import dayjs from 'dayjs'
+import React, { type Key, useEffect, useMemo, useState } from 'react'
 import { getBillList } from '../../api/contract'
-import { useEffect, useMemo, useState } from 'react'
-import { exportToExcel } from '../../utils/exportToExcel'
-
-const { RangePicker } = DatePicker
+import { exportToExcel } from '../../utils/export.ts'
 
 interface DataType {
   key?: string
@@ -23,7 +35,7 @@ interface DataType {
   pay?: string
 }
 
-interface SearchType {
+export interface QueryType {
   date: string[]
   no: string
   status: string
@@ -31,15 +43,16 @@ interface SearchType {
   pageSize: number
 }
 
-function Bill() {
+export default function Bill() {
   const columns: TableProps<DataType>['columns'] = [
     {
       title: 'No.',
       key: 'index',
-      render(value, record, index) {
+      render(_value: number, _record: DataType, index) {
         return index + 1
       },
       width: 100,
+      // 固定在窗口的最左边，不收左右滚动影响
       fixed: 'left',
     },
     {
@@ -53,7 +66,7 @@ function Bill() {
       dataIndex: 'status',
       key: 'status',
       width: 100,
-      render(value) {
+      render(value: number) {
         return value == 1 ? <Tag color="green">已缴费</Tag> : <Tag color="red">未缴费</Tag>
       },
     },
@@ -129,8 +142,9 @@ function Bill() {
       title: '操作',
       width: 230,
       key: 'operate',
+      // 固定在窗口的最右边，不收左右滚动影响
       fixed: 'right',
-      render(value) {
+      render() {
         return (
           <>
             <Button type="primary" size="small">
@@ -139,7 +153,7 @@ function Bill() {
             <Button type="primary" size="small" danger className="ml mr">
               账单作废
             </Button>
-            <Button type="primary" size="small">
+            <Button type="primary" size="small" className="ml">
               退款
             </Button>
           </>
@@ -148,94 +162,68 @@ function Bill() {
     },
   ]
 
-  const [formData, setFormData] = useState<SearchType>({
-    date: [],
-    no: '',
-    status: '',
-    page: 1,
-    pageSize: 10,
-  })
+  const { RangePicker } = DatePicker
   const [dataList, setDataList] = useState<DataType[]>([])
-  const [page, setPage] = useState<number>(1)
-  const [pageSize, setPageSize] = useState<number>(10)
   const [loading, setLoading] = useState<boolean>(false)
   const [total, setTotal] = useState<number>(0)
-  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([])
-  const [selectedRows, setSelectedRows] = useState<any>({ accountNo: '' })
-  const handleChange = (value: any, dateString: any) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      date: dateString,
-    }))
-  }
-  const handleChange1 = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { value } = e.target
-    setFormData((prevState) => ({
-      ...prevState,
-      no: value,
-    }))
-  }
-  const handleChange2 = (value: string) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      status: value,
-    }))
+  const [pageNumber, setPageNumber] = useState<number>(1)
+  const [pageSize, setPageSize] = useState<number>(10)
+  const [queryParam, setQueryParam] = useState<QueryType>({ date: [], no: '', page: 0, pageSize: 0, status: '1' })
+  const [selectRows, setSelectRows] = useState<Array<DataType>>([])
+  const show = useMemo(() => selectRows && selectRows.length <= 0, [selectRows])
+
+  // selectedRowKeys -> 选中行的 key 数组
+  // selerctedRows -> 选中行的所有数据的数组
+  // info -> 选中行的一些信息
+  const handleRowSelectChange = (_selectedRowKeys: Key[], selectedRows: DataType[]) => {
+    setSelectRows(selectedRows)
   }
 
-  const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: any) => {
-    console.log(selectedRows)
-    setSelectedRowKeys(selectedRowKeys)
-    setSelectedRows(selectedRows)
-  }
-
-  const rowSelection = {
-    selectedRowKeys,
-    onChange: onSelectChange,
+  const rowSelection: TableProps<DataType>['rowSelection'] = {
+    // 在切换分页时，保留之前选中的行
     preserveSelectedRowKeys: true,
+    onChange: handleRowSelectChange,
   }
 
-  const disabled = useMemo(() => {
-    return selectedRowKeys.length ? false : true
-  }, [selectedRowKeys])
+  const handlePageChange = (page: number, pageSize: number) => {
+    setPageNumber(page)
+    setPageSize(pageSize)
+  }
 
   const loadData = async () => {
     setLoading(true)
     const {
       data: { list, total },
-    } = await getBillList({
-      page,
-      pageSize,
-      startDate: formData.date[0],
-      endDate: formData.date[1],
-      no: formData.no,
-      status: formData.status,
-    })
+    } = await getBillList({ ...queryParam, page: pageNumber, pageSize: pageSize })
     setLoading(false)
     setDataList(list)
     setTotal(total)
   }
-  const header = [
-    'accountNo',
-    'status',
-    'roomNo',
-    'carNo',
-    'tel',
-    'costName1',
-    'costName2',
-    'costName3',
-    'startDate',
-    'endDate',
-    'preferential',
-    'money',
-    'pay',
-  ]
+
+  const handleDateChange = (_date: Dayjs[] | null, dateString: [string, string]) => {
+    setQueryParam({
+      ...queryParam,
+      date: dateString,
+    })
+  }
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setQueryParam({
+      ...queryParam,
+      no: e.target.value,
+    })
+  }
+
+  const handleSelectChange = (value: string) => {
+    setQueryParam({
+      ...queryParam,
+      status: value,
+    })
+  }
+
   useEffect(() => {
     loadData()
-  }, [page, pageSize])
-  const onChange = (page: number, pageSize: number) => {
-    setPage(page)
-    setPageSize(pageSize)
-  }
+  }, [pageNumber, pageSize])
   return (
     <div>
       <Card>
@@ -254,46 +242,47 @@ function Bill() {
           </Col>
         </Row>
       </Card>
-      <Card className="mt search">
-        <Row gutter={16}>
+
+      <Card className="mt">
+        <Row gutter={16} className="search">
           <Col span={6}>
-            <p>账单日期</p>
-            <RangePicker name="date" style={{ width: '100%' }} onChange={handleChange} />
+            <p>账单日期:</p>
+            {/* 最大可选时间不能超过今天 */}
+            <RangePicker
+              disabledDate={(current) => current && current > dayjs().endOf('day')}
+              onChange={handleDateChange}
+            />
           </Col>
           <Col span={6}>
-            <p>房/车号：</p>
-            <Input placeholder="请输入门牌号或者车位号" value={formData.no} onChange={handleChange1} />
+            <p>房/车号:</p>
+            <Input placeholder="请输入门牌号或者车位号" onChange={handleInputChange} />
           </Col>
-          <Col span={6}>
-            <p>缴费情况</p>
+          <Col>
+            <p>缴费情况:</p>
             <Select
-              style={{ width: '100%' }}
+              style={{ width: 120 }}
+              defaultValue={'1'}
               options={[
                 { value: '1', label: '全部' },
                 { value: '2', label: '已缴纳' },
                 { value: '3', label: '未缴纳' },
               ]}
-              onChange={handleChange2}
-            ></Select>
+              onChange={handleSelectChange}
+            />
           </Col>
           <Col span={6}>
-            <Button type="primary" className="mr" onClick={loadData}>
+            <Button type="primary" onClick={loadData}>
               查询
             </Button>
-            <Button>重置</Button>
+            <Button className="ml">重置</Button>
           </Col>
         </Row>
       </Card>
       <Card className="mt">
-        <Button
-          type="primary"
-          icon={<DownloadOutlined />}
-          disabled={disabled}
-          onClick={() => exportToExcel(selectedRows, header)}
-        >
+        <Button type="primary" disabled={show} onClick={() => exportToExcel(selectRows, 'export.xlsx')}>
           导出为Excel
         </Button>
-        <Button icon={<DeleteOutlined />} danger className="ml" type="primary" disabled={disabled}>
+        <Button type="primary" danger className="ml" disabled={show}>
           批量作废
         </Button>
       </Card>
@@ -304,19 +293,18 @@ function Bill() {
           pagination={false}
           rowKey={(record) => record.accountNo}
           rowSelection={rowSelection}
-          scroll={{ x: 1200 }}
+          scroll={{ x: 'max-content' }}
+          loading={loading}
         />
         <Pagination
           className="fr mt"
           showQuickJumper
-          current={page}
+          current={pageNumber}
           pageSize={pageSize}
           total={total}
-          onChange={onChange}
+          onChange={handlePageChange}
         />
       </Card>
     </div>
   )
 }
-
-export default Bill

@@ -89,11 +89,11 @@ const menuList = [
         label: '合同管理',
         key: '/finance/contract',
       },
-      {
-        icon: 'FrownOutlined',
-        label: '合同详情',
-        key: '/finance/surrender',
-      },
+      // {
+      //   icon: 'FrownOutlined',
+      //   label: '合同详情',
+      //   key: '/finance/surrender',
+      // },
       {
         icon: 'FileTextOutlined',
         label: '账单管理',
@@ -137,16 +137,6 @@ const menuList = [
     icon: 'ThunderboltOutlined',
     label: '能源消耗',
     key: '/energy',
-  },
-  {
-    icon: 'SettingOutlined',
-    label: '系统设置',
-    key: '/settings',
-  },
-  {
-    icon: 'UserOutlined',
-    label: '个人中心',
-    key: '/personal',
   },
 ]
 
@@ -213,7 +203,7 @@ Mock.mock(RegExp('https://www.demo.com/editUserData'), 'post', (options: any) =>
   }
 })
 
-Mock.mock(RegExp('https://www.demo.com/tenement/list'), 'get', (options: any) => {
+Mock.mock(RegExp('https://www.demo.com/tenement/list'), 'get', () => {
   return {
     code: 200,
     message: '删除成功',
@@ -333,13 +323,96 @@ function generateRooms() {
   return rooms
 }
 
-Mock.mock('https://www.demo.com/roomList', 'post', (options: any) => {
-  // console.log('收到房间id', JSON.parse(options.body).roomid)
+Mock.mock('https://www.demo.com/roomList', 'post', () => {
   return {
     code: 200,
     message: '成功',
     data: {
       rooms: generateRooms(),
     },
+  }
+})
+
+//合同管理
+Mock.mock('https://www.demo.com/contractList', 'post', (options: any) => {
+  const { pageSize } = JSON.parse(options.body)
+  console.log('后端合同管理接到参数', JSON.parse(options.body))
+  return {
+    code: 200,
+    message: '成功',
+    data: Mock.mock({
+      [`list|${pageSize}`]: [
+        {
+          id: '@string("number", 6)',
+          contractNo: '@string("number", 6)',
+          'type|1': ['租赁合同', '自定义合同', '购买合同'],
+          'name|1': ['房屋租赁合同通用模版', '车位租赁合同通用模版', '商业房产买卖合同'],
+          'startDate|1': ['2023-01-01', '2023-03-05', '2023-04-01'],
+          'endDate|1': ['2024-01-01', '2024-03-05', '2024-04-01'],
+          'jia|1': ['万物科技有限公司', '大鱼网络科技', '六六信息技术有限公司'],
+          yi: '天明物业有限公司',
+          'status|1': ['1', '2', '3'],
+        },
+      ],
+      total: 54,
+    }),
+    // 生成55条数据
+  }
+})
+
+//账单管理
+Mock.mock('https://www.demo.com/billList', 'post', (options: any) => {
+  const { pageSize } = JSON.parse(options.body)
+  console.log('后端账单管理接到参数', JSON.parse(options.body))
+  return {
+    code: 200,
+    message: '成功',
+    data: Mock.mock({
+      [`list|${pageSize}`]: [
+        {
+          accountNo: '@string("number", 6)',
+          'status|1': ['1', '2'],
+          'roomNo|1': ['A1幢写字楼-201', 'B1幢写字楼-402', 'B2幢写字楼-701', 'C2幢写字楼-1601'],
+          'carNo|1': ['B109', 'C227', 'C106', 'D158'],
+          'tel|1': ['@phone'],
+          'costName1|1': [1278.0, 2633.0, 3698.0],
+          costName2: '200元/月',
+          'costName3|1': ['25800/年', '19800/年'],
+          startDate: '2023-01-01',
+          endDate: '2024-01-01',
+          preferential: 0.0,
+          money: 26000.0,
+          'pay|1': ['微信', '支付宝', '现金', '银行卡转账'],
+        },
+      ],
+      total: 54,
+    }),
+    // 生成55条数据
+  }
+})
+
+Mock.mock('https://www.demo.com/equipmentList', 'post', (options: any) => {
+  const { pageSize } = JSON.parse(options.body)
+  return {
+    code: 200,
+    message: '成功',
+    data: Mock.mock({
+      [`list|${pageSize}`]: [
+        {
+          'id|+1': 1,
+          no: '@string("upper", 2)@integer(1000, 9999)',
+          name: '@cword(3, 8)',
+          person: '@cname',
+          tel: /^1[3456789]\d{9}$/,
+          time: '@date',
+          rest: '@cparagraph(1)',
+          'status|1': [1, 2, 3],
+          last: '@date',
+          'type|1': ['type1', 'type2', 'type3', 'type4'],
+          'from|1': ['北京', '上海', '广州', '深圳', '杭州'],
+        },
+      ],
+      total: 78,
+    }),
   }
 })

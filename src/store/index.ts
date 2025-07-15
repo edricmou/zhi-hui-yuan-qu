@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authSlice from './login/authSlice.ts'
 import userSlice from './user/userSlice.ts'
+import contractSlice from './finance/contractSlice.ts'
 
 const store = configureStore({
   reducer: {
     authSlice,
     userSlice,
+    contractSlice,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

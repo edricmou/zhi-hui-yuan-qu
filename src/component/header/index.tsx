@@ -1,4 +1,4 @@
-import { DownOutlined, UserOutlined, PoweroffOutlined } from '@ant-design/icons'
+import { DownOutlined, PoweroffOutlined } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import { Dropdown, Space } from 'antd'
 import { useDispatch } from 'react-redux'
@@ -6,11 +6,6 @@ import { useNavigate } from 'react-router-dom'
 import { clearToken } from '../../store/login/authSlice.ts'
 
 const items: MenuProps['items'] = [
-  {
-    key: '1',
-    label: <a>个人中心</a>,
-    icon: <UserOutlined />,
-  },
   {
     key: '2',
     label: <a target="_blank">退出登录</a>,
