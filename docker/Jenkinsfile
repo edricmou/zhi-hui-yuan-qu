@@ -3,39 +3,62 @@ pipeline {
     stages {
         stage('拉取代码') {
             steps {
-                git branch: "${env.BRANCH_NAME}", url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
+                script {
+                    try {
+                        echo "开始拉取代码"
+                        git branch: "${env.BRANCH_NAME}", url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
+                    } catch (Exception e) {
+                        echo "拉取代码失败: ${e.message}"
+                        throw e
+                    }
+                }
             }
         }
         stage('安装依赖并构建项目') {
             steps {
                 script {
-                    echo "开始构建 React 项目"
-                    // 安装依赖并构建项目
-                    sh 'npm install'
-                    sh 'npm run build'
+                    try {
+                        echo "开始构建 React 项目"
+                        // 安装依赖并构建项目
+                        sh 'npm install'
+                        sh 'npm run build'
+                    } catch (Exception e) {
+                        echo "构建项目失败: ${e.message}"
+                        throw e
+                    }
                 }
             }
         }
         stage('构建 Docker 镜像') {
-                    steps {
-                        script {
-                            echo "开始构建 Docker 镜像"
-                            def imageName = "zhi-hui-yuan-qu:${env.BRANCH_NAME}"
-                            // 使用 ./docker/Dockerfile 进行构建
-                            sh "docker build -f ./docker/Dockerfile -t ${imageName} ."
-                        }
+            steps {
+                script {
+                    try {
+                        echo "开始构建 Docker 镜像"
+                        def imageName = "zhi-hui-yuan-qu:${env.BRANCH_NAME}"
+                        // 使用 ./docker/Dockerfile 进行构建
+                        sh "docker build -f ./docker/Dockerfile -t ${imageName} ."
+                    } catch (Exception e) {
+                        echo "构建 Docker 镜像失败: ${e.message}"
+                        throw e
                     }
                 }
+            }
+        }
         stage('部署应用到 Docker') {
             steps {
                 script {
-                    // 停止并删除旧容器
-                    def containerName = "react-container-${env.BRANCH_NAME}"
-                    sh "docker stop ${containerName} 2>/dev/null || true"
-                    sh "docker rm ${containerName} 2>/dev/null || true"
+                    try {
+                        // 停止并删除旧容器
+                        def containerName = "react-container-${env.BRANCH_NAME}"
+                        sh "docker stop ${containerName} 2>/dev/null || true"
+                        sh "docker rm ${containerName} 2>/dev/null || true"
 
-                    // 启动新的容器
-                    sh "docker run -d -p 80:80 --name ${containerName} zhi-hui-yuan-qu:${env.BRANCH_NAME}"
+                        // 启动新的容器
+                        sh "docker run -d -p 80:80 --name ${containerName} zhi-hui-yuan-qu:${env.BRANCH_NAME}"
+                    } catch (Exception e) {
+                        echo "部署到 Docker 失败: ${e.message}"
+                        throw e
+                    }
                 }
             }
         }
@@ -46,11 +69,15 @@ pipeline {
         }
         failure {
             script {
-                def containerName = "react-container-${env.BRANCH_NAME}"
-                // 停止并删除容器
-                sh "docker stop ${containerName} 2>/dev/null || true"
-                sh "docker rm ${containerName} 2>/dev/null || true"
-                echo "部署失败，已删除相关容器。"
+                try {
+                    def containerName = "react-container-${env.BRANCH_NAME}"
+                    // 停止并删除容器
+                    sh "docker stop ${containerName} 2>/dev/null || true"
+                    sh "docker rm ${containerName} 2>/dev/null || true"
+                    echo "部署失败，已删除相关容器。"
+                } catch (Exception e) {
+                    echo "失败后清理容器时发生错误: ${e.message}"
+                }
             }
         }
         always {
