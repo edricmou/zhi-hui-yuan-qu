@@ -1,5 +1,5 @@
-# 使用 Node.js 官方镜像作为基础镜像
-FROM node:16 AS build
+# 使用 Node.js 官方镜像 22.17.0 作为基础镜像
+FROM node:22.17.0 AS build
 
 # 设置工作目录
 WORKDIR /app
