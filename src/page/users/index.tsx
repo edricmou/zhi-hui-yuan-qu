@@ -14,7 +14,8 @@ import {
 } from 'antd'
 import './index.scss'
 import type { DataType, QueryForm } from './interface'
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import type { Key, ChangeEvent } from 'react'
 import { deleteBatchById, deleteById, getUserList } from '../../api/users.ts'
 import UserForm from './UserForm.tsx'
 import { useDispatch } from 'react-redux'
@@ -26,7 +27,7 @@ export default function Users() {
   const [loading, setLoading] = useState(false)
   const [dataSource, setDataSource] = useState<Array<DataType>>([])
   const [total, setTotal] = useState(1)
-  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([])
+  const [selectedRowKeys, setSelectedRowKeys] = useState<Key[]>([])
   const [pageNumber, setPageNumber] = useState<number>(1)
   const [pageSize, setPageSize] = useState<number>(10)
   const [userFormTitle, setUserFormTitle] = useState('')
@@ -34,7 +35,7 @@ export default function Users() {
   const dispatch = useDispatch()
 
   // 缓存组件，防止每次渲染都重新创建组件，导致userForm组件重复渲染
-  const MyUserForm = React.memo(UserForm)
+  const MyUserForm = memo(UserForm)
 
   const [queryForm, setQueryForm] = useState<QueryForm>({
     companyName: '',
@@ -134,7 +135,7 @@ export default function Users() {
     },
   ]
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     // 解构出输入框的名字和值
     const { name, value } = e.target
     // 拿到前值，强制更新queryForm。放置setState异步更新不及时，后端获取不到最新的值
@@ -154,7 +155,7 @@ export default function Users() {
     setLoading(false)
   }
 
-  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+  const onSelectChange = (newSelectedRowKeys: Key[]) => {
     setSelectedRowKeys(newSelectedRowKeys)
   }
 

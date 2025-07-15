@@ -13,7 +13,8 @@ import {
   type TableProps,
 } from 'antd'
 import { getTenementList } from '../../api/tenement.ts'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { ChangeEvent } from 'react'
 
 interface DataType {
   key: string
@@ -119,7 +120,7 @@ export default function Temement() {
     loadData()
   }, [pageNumber, pageSize])
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setQueryForm({
       ...queryForm,

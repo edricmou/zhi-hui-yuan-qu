@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { ChangeEvent } from 'react'
 
 type FormData = {
   [key: string]: any
@@ -18,7 +19,7 @@ const useDataList = <U, T extends FormData>(initialFormData: T, fetData: DataFet
   const [total, setTotal] = useState<number>(0)
   const [queryParam, setQueryParam] = useState<T>(initialFormData)
 
-  const loadData = async (pageNumber:  number, pageSize: number) => {
+  const loadData = async (pageNumber: number, pageSize: number) => {
     setLoading(true)
     await fetData({ pageNumber, pageSize, ...queryParam })
       .then(({ data: { list, total } }) => {
@@ -32,7 +33,7 @@ const useDataList = <U, T extends FormData>(initialFormData: T, fetData: DataFet
         setLoading(false)
       })
   }
-  const handleQueryParamChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleQueryParamChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setQueryParam((prev) => ({
       ...prev,
