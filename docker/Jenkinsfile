@@ -1,25 +1,70 @@
 pipeline {
-  agent any
-  stages {
-    stage('Clone') {
-      steps {
-        git branch: "${env.BRANCH_NAME}", url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
-      }
-    }
-    stage('Build Docker Image') {
-      steps {
-        script {
-          docker.build('zhi-hui-yuan-qu:latest', '-f ./docker/Dockerfile .')
+    agent any
+    stages {
+        stage('拉取代码') {
+            steps {
+                git branch: 'master', url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git'
+            }
         }
-      }
-    }
-    stage('Run Container') {
-      steps {
-        script {
-          sh 'docker rm -f zhi-hui-yuan-qu || true'
-          sh 'docker run -d --name zhi-hui-yuan-qu -p 80:80 zhi-hui-yuan-qu:latest'
+        stage('构建项目') {
+            steps {
+                // Install Node.js dependencies
+                sh 'npm install'
+                // Build the React project
+                sh 'npm run build'
+            }
         }
-      }
+        stage('构建 Docker 镜像') {
+            steps {
+                script {
+                    // Copy build output to Docker directory
+                    sh 'cp -r build docker/'
+                    // Build Docker image
+                    def imageTag = "zhi-hui-yuan-qu:master"
+                    sh "docker build -f docker/Dockerfile -t ${imageTag} . --no-cache"
+                }
+            }
+        }
+        stage('部署应用') {
+            steps {
+                script {
+                    def containerName = "zhi-hui-yuan-qu-master"
+                    def hostPort = sh(script: """
+                        for port in \$(seq 8000 9000); do
+                            if ! (netstat -tuln | grep -q ":\${port} ") && ! (docker ps -q --filter "publish=\${port}" | grep -q .); then
+                                echo \${port}
+                                break
+                            fi
+                        done
+                    """, returnStdout: true).trim()
+
+                    if (hostPort.isEmpty()) {
+                        error('未找到可用的宿主机端口，部署失败。')
+                    }
+
+                    // Stop and remove existing container
+                    sh "docker stop ${containerName} 2>/dev/null || true"
+                    sh "docker rm ${containerName} 2>/dev/null || true"
+
+                    // Run new container
+                    sh "docker run -d -p ${hostPort}:80 --name ${containerName} zhi-hui-yuan-qu:master"
+                }
+            }
+        }
     }
-  }
+    post {
+        success {
+            echo "部署成功！"
+        }
+        failure {
+            script {
+                def containerName = "zhi-hui-yuan-qu-master"
+                def imageTag = "zhi-hui-yuan-qu:master"
+                sh "docker stop ${containerName} 2>/dev/null || true"
+                sh "docker rm ${containerName} 2>/dev/null || true"
+                sh "docker rmi ${imageTag} 2>/dev/null || true"
+                echo "部署失败，已删除相关容器和镜像。"
+            }
+        }
+    }
 }
