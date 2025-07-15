@@ -13,7 +13,7 @@ pipeline {
     stage('Checkout') {
       steps {
         // 从 Gitee 拉代码（记得在 Jenkins Credential 里配置好 gitee-ssh-id 或 https 用户名/密码）
-        git url: "https://gitee.com/${REPO_NAME}.git", branch: "${BRANCH_NAME}"
+        git url: "https://gitee.com/edricmou/zhi-hui-yuan-qu.git", branch: "${BRANCH_NAME}"
       }
     }
 
