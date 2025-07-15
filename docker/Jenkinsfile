@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('拉取代码') {
             steps {
-                git credentialsId: 'cf2236c4ad056be7cffdbcdb4548259c', url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git', branch: 'master'
+                git url: 'https://gitee.com/edricmou/zhi-hui-yuan-qu.git', branch: 'master'
             }
         }
         stage('构建项目') {
