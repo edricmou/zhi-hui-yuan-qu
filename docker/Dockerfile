@@ -5,7 +5,9 @@ WORKDIR /app
 
 # 优化依赖安装
 COPY package*.json ./
-RUN npm ci --only=production  # 使用 ci 命令提高安装速度
+# 设置环境变量禁用husky，然后安装依赖
+ENV HUSKY=0
+RUN npm ci
 
 COPY . .
 RUN npm run build
