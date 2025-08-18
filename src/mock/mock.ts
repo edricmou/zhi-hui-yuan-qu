@@ -24,13 +24,10 @@ Mock.mock('https://www.demo.com/login', 'post', (request: any) => {
 })
 
 Mock.mock('https://www.demo.com/menu', 'get', () => {
-  const token = localStorage.getItem('token')
-  if (token === 'mocktokenabc123456') {
-    return {
-      code: 200,
-      msg: 'success',
-      data: menuList,
-    }
+  return {
+    code: 200,
+    msg: 'success',
+    data: menuList,
   }
 })
 
