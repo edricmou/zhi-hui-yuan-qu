@@ -114,22 +114,28 @@ export default function Users() {
     {
       title: '操作',
       key: 'legalPerson',
-      render: (_value: any, record: DataType, _index: number) => (
-        <div>
-          <Button type="primary" size="small" onClick={() => handleEdit(record)}>
-            编辑
-          </Button>
-          <Popconfirm
-            title="删除确认"
-            description="确定要删除吗？"
-            okText="确认"
-            cancelText="取消"
-            onConfirm={() => handleDeleteSingle(record.id)}
-          >
-            <Button type="primary" danger size="small" className="ml">
-              删除
-            </Button>
-          </Popconfirm>
+      render: (_value: any, record: DataType) => (
+        <div className="btn-group">
+          <Row gutter={15} wrap={false}>
+            <Col span={12}>
+              <Button type="primary" size="small" onClick={() => handleEdit(record)}>
+                编辑
+              </Button>
+            </Col>
+            <Col span={12}>
+              <Popconfirm
+                title="删除确认"
+                description="确定要删除吗？"
+                okText="确认"
+                cancelText="取消"
+                onConfirm={() => handleDeleteSingle(record.id)}
+              >
+                <Button type="primary" danger size="small">
+                  删除
+                </Button>
+              </Popconfirm>
+            </Col>
+          </Row>
         </div>
       ),
     },

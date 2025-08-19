@@ -207,62 +207,64 @@ export default function Dashboard() {
         </Col>
         <Col span={6}>
           <Card title="充电桩空闲统计">
-            <div className="wrap mt">
+            <div className="wrap">
               <Progress type="circle" percent={75} />
-              <Statistic title="总充电桩数" value={75} suffix="/ 100" className="mt" />
+              <Statistic title="总充电桩数" value={75} suffix="/ 100"/>
             </div>
           </Card>
         </Col>
         <Col span={6}>
           <Card title="实时车辆信息">
-            <Timeline
-              items={[
-                {
-                  children: (
-                    <>
-                      <Tag color="green">进场</Tag>08:24车辆 京A66666
-                    </>
-                  ),
-                },
-                {
-                  children: (
-                    <>
-                      <Tag color="red">出场</Tag>09:15 车辆 京A66666{' '}
-                    </>
-                  ),
-                  color: 'red',
-                },
-                {
-                  children: (
-                    <>
-                      <Tag color="green">进场</Tag>09:22 车辆 京A23456{' '}
-                    </>
-                  ),
-                },
-                {
-                  children: (
-                    <>
-                      <Tag color="red">出场</Tag>10:43 车辆 京A18763{' '}
-                    </>
-                  ),
-                  color: 'red',
-                },
-                {
-                  children: (
-                    <>
-                      <Tag color="green">进场</Tag>13:38 车辆 京A88888{' '}
-                    </>
-                  ),
-                },
-                {
-                  children: (
-                    <>
-                      <Tag color="green">进场</Tag>14:46 车辆 京A23456{' '}
-                    </>
-                  ),
-                },
-              ]}
-            />
+            <div className="wrap">
+              <Timeline
+                items={[
+                  {
+                    children: (
+                      <>
+                        <Tag color="green">进场</Tag>08:24车辆 京A66666
+                      </>
+                    ),
+                  },
+                  {
+                    children: (
+                      <>
+                        <Tag color="red">出场</Tag>09:15 车辆 京A66666{' '}
+                      </>
+                    ),
+                    color: 'red',
+                  },
+                  {
+                    children: (
+                      <>
+                        <Tag color="green">进场</Tag>09:22 车辆 京A23456{' '}
+                      </>
+                    ),
+                  },
+                  {
+                    children: (
+                      <>
+                        <Tag color="red">出场</Tag>10:43 车辆 京A18763{' '}
+                      </>
+                    ),
+                    color: 'red',
+                  },
+                  {
+                    children: (
+                      <>
+                        <Tag color="green">进场</Tag>13:38 车辆 京A88888{' '}
+                      </>
+                    ),
+                  },
+                  {
+                    children: (
+                      <>
+                        <Tag color="green">进场</Tag>14:46 车辆 京A23456{' '}
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            </div>
           </Card>
         </Col>
       </Row>
