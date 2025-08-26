@@ -1,54 +1,236 @@
-# React + TypeScript + Vite
+# 智慧园区管理系统
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个基于 React + TypeScript + Vite 构建的现代化智慧园区综合管理平台，提供园区运营、物业管理、设备监控、财务管理等全方位的数字化解决方案。
 
-Currently, two official plugins are available:
+## 📋 项目概述
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+智慧园区管理系统是一个面向园区管理方的综合性管理平台，通过数字化手段提升园区运营效率，为园区管理者提供统一的管理入口和数据分析能力。
 
-## Expanding the ESLint configuration
+## ✨ 核心功能
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🏢 园区概览
+- **数据仪表板**: 园区总面积、租赁面积、入驻企业数、总产值等关键指标展示
+- **能源监控**: 实时能源消耗数据可视化，支持多维度数据分析
+- **企业统计**: 企业资质分布情况统计图表
+- **运营状态**: 园区整体运营状态监控面板
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+### 👥 用户管理
+- **企业档案**: 入驻企业信息管理，包含基本信息、联系方式、经营状态
+- **用户权限**: 基于角色的权限管理系统
+- **批量操作**: 支持批量添加、编辑、删除用户信息
+- **数据导出**: 用户数据Excel导出功能
+
+### 🏠 物业管理
+- **楼宇管理**: 园区楼宇信息管理，包含负责人、使用状态、空置率统计
+- **房间管理**: 房间详细信息管理，支持户型图查看、装修状态、租金管理
+- **车位管理**: 园区停车位分配和管理
+- **物业费率**: 物业费用标准设置和管理
+
+### 💰 财务管理
+- **合同管理**: 租赁合同全生命周期管理，合同审批流程
+- **账单管理**: 租金、物业费等各类费用账单生成和管理
+- **退租管理**: 退租流程管理和费用结算
+- **财务报表**: 收入统计和财务分析报表
+
+### 🔧 设备管理
+- **设备档案**: 园区设备信息登记和管理
+- **状态监控**: 设备运行状态实时监控
+- **维护记录**: 设备保养和维修记录管理
+- **寿命管理**: 设备理论寿命和剩余寿命跟踪
+
+### 🛠️ 维修管理
+- **报修受理**: 在线报修单受理和处理
+- **工单派发**: 维修任务分配和跟踪
+- **进度管控**: 维修进度实时更新和状态管理
+- **完工验收**: 维修完成确认和质量验收
+
+### 🏪 商户管理
+- **商户档案**: 园区商户信息管理
+- **经营许可**: 商户资质和经营许可管理
+- **费用管理**: 商户相关费用收取和管理
+
+### 📝 运营管理
+- **内容管理**: 园区公告、新闻、文章发布管理
+- **评论管理**: 用户评论和反馈管理
+- **活动管理**: 园区活动组织和管理
+
+### ⚡ 能源管理
+- **能耗监控**: 园区整体能源消耗监控
+- **数据分析**: 能源使用趋势分析和优化建议
+- **节能管理**: 节能措施实施和效果跟踪
+
+### ⚙️ 系统设置
+- **基础配置**: 系统基础参数配置
+- **权限设置**: 用户角色和权限配置
+- **数据备份**: 系统数据备份和恢复
+
+### 👤 个人中心
+- **个人信息**: 用户个人信息管理
+- **密码修改**: 账户安全设置
+- **操作日志**: 个人操作记录查询
+
+## 🛠️ 技术栈
+
+### 前端技术
+- **框架**: React 18.2.0 - 现代化前端框架
+- **语言**: TypeScript 5.8.3 - 类型安全的JavaScript超集
+- **构建工具**: Vite 6.3.5 - 快速的前端构建工具
+- **路由**: React Router DOM 7.6.2 - 声明式路由管理
+- **状态管理**: Redux Toolkit 2.8.2 + React Redux 9.2.0 - 可预测的状态容器
+
+### UI组件库
+- **组件库**: Ant Design 5.26.1 - 企业级UI设计语言
+- **图表库**: ECharts 5.6.0 + ECharts for React 3.0.2 - 数据可视化图表
+- **样式**: Sass 1.89.2 - CSS预处理器
+
+### 工具库
+- **HTTP客户端**: Axios 1.10.0 - Promise based HTTP client
+- **Mock数据**: Mock.js 1.1.0 - 生成随机数据，拦截Ajax请求
+- **文件处理**: 
+  - File-saver 2.0.5 - 文件下载
+  - XLSX 0.18.5 - Excel文件处理
+
+### 开发工具
+- **代码规范**: 
+  - ESLint 9.31.0 - 代码质量检查
+  - Prettier 3.6.2 - 代码格式化
+  - Husky 8.0.0 - Git hooks管理
+- **类型检查**: TypeScript ESLint 8.36.0
+
+## 🚀 快速开始
+
+### 环境要求
+- Node.js >= 16.0.0
+- npm >= 8.0.0 或 yarn >= 1.22.0
+
+### 安装依赖
+```bash
+# 使用 npm
+npm install
+
+# 或使用 yarn
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 开发环境运行
+```bash
+# 启动开发服务器
+npm run dev
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+# 或使用 yarn
+yarn dev
 ```
+
+访问 http://localhost:5173 查看应用
+
+### 构建生产版本
+```bash
+# 构建生产版本
+npm run build
+
+# 或使用 yarn
+yarn build
+```
+
+构建文件将输出到 `build` 目录
+
+### 预览生产版本
+```bash
+# 预览构建后的应用
+npm run preview
+
+# 或使用 yarn
+yarn preview
+```
+
+## 📝 开发规范
+
+### 代码规范
+```bash
+# 代码检查
+npm run lint
+
+# 自动修复代码规范问题
+npm run lint:fix
+```
+
+### Git提交规范
+项目使用 Husky 进行 Git hooks 管理，在提交前会自动运行代码检查。
+
+## 📁 项目结构
+
+```
+src/
+├── api/                 # API接口定义
+│   ├── contract.ts      # 合同相关接口
+│   ├── dashboard.ts     # 仪表板接口
+│   ├── equipment.ts     # 设备管理接口
+│   ├── room.ts          # 房间管理接口
+│   ├── tenement.ts      # 楼宇管理接口
+│   └── users.ts         # 用户管理接口
+├── assets/              # 静态资源
+├── component/           # 公共组件
+│   ├── breadCrumb/      # 面包屑导航
+│   ├── header/          # 页面头部
+│   └── navLeft/         # 左侧导航
+├── page/                # 页面组件
+│   ├── dashboard/       # 仪表板
+│   ├── users/           # 用户管理
+│   ├── estate/          # 物业管理
+│   ├── finance/         # 财务管理
+│   ├── equipment/       # 设备管理
+│   ├── repair/          # 维修管理
+│   ├── merchants/       # 商户管理
+│   ├── operation/       # 运营管理
+│   ├── energy/          # 能源管理
+│   ├── settings/        # 系统设置
+│   └── personal/        # 个人中心
+├── router/              # 路由配置
+├── store/               # 状态管理
+├── styles/              # 全局样式
+├── type/                # TypeScript类型定义
+├── utils/               # 工具函数
+│   └── http/            # HTTP请求封装
+└── mock/                # Mock数据
+```
+
+## 🔧 配置说明
+
+### 环境配置
+- 开发环境API地址配置在 `src/utils/http/http.ts`
+- 生产环境需要修改 `baseURL` 为实际的API地址
+
+### 路由配置
+- 路由配置文件: `src/router/index.tsx`
+- 动态路由映射: `src/router/routerMap.tsx`
+- 支持基于权限的动态路由生成
+
+### 状态管理
+- 使用 Redux Toolkit 进行状态管理
+- 主要的 slice:
+  - `authSlice`: 认证状态管理
+  - `userSlice`: 用户数据管理
+  - `contractSlice`: 合同数据管理
+
+## 🤝 贡献指南
+
+1. Fork 本仓库
+2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 打开 Pull Request
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+
+## 📞 联系方式
+
+如有问题或建议，请通过以下方式联系：
+
+- 项目Issues: [GitHub Issues](https://github.com/your-username/zhi-hui-yuan-qu/issues)
+- 邮箱: your-email@example.com
+
+---
+
+**智慧园区管理系统** - 让园区管理更智能、更高效！
